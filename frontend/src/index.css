@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0F1C;
+  color: #FFFFFF;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D1422;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFB703;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFC94D;
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-color: #FFB703 #0D1422;
+  scrollbar-width: thin;
+}
+
+/* Text Utilities */
+@layer components {
+  .heading-1 {
+    @apply text-4xl font-bold tracking-tight text-text-primary;
+  }
+
+  .heading-2 {
+    @apply text-2xl font-bold text-text-primary;
+  }
+
+  .heading-3 {
+    @apply text-xl font-semibold text-text-primary;
+  }
+
+  .body-text {
+    @apply text-base font-normal text-text-secondary;
+  }
+
+  .body-small {
+    @apply text-sm font-normal text-text-secondary;
+  }
+
+  .label {
+    @apply text-sm font-medium text-text-secondary;
+  }
+
+  .label-muted {
+    @apply text-xs font-medium text-text-muted uppercase tracking-wide;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply px-4 py-2.5 bg-amber-primary hover:bg-amber-hover text-bg-main font-semibold rounded-button transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2.5 bg-bg-card-hover hover:bg-bg-elevated border border-border-default text-text-primary font-semibold rounded-button transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-secondary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2.5 border border-border-default hover:bg-bg-card-hover text-text-primary font-semibold rounded-button transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-bg-card rounded-card border border-border-default p-5 hover:bg-bg-card-hover transition-colors duration-200 shadow-soft;
+  }
+
+  .card-elevated {
+    @apply bg-bg-card-hover rounded-card border border-border-default p-5 shadow-medium;
+  }
+
+  /* Inputs */
+  .input-base {
+    @apply w-full px-4 py-2.5 bg-bg-card border border-border-default text-text-primary rounded-button font-normal placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-amber-primary/50 transition-all duration-200;
+  }
+
+  .input-base::placeholder {
+    @apply text-text-muted;
+  }
+
+  /* Loading State */
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  .heading-1 {
+    @apply text-3xl;
+  }
+
+  .heading-2 {
+    @apply text-xl;
+  }
+
+  .heading-3 {
+    @apply text-lg;
+  }
+
+  .body-text {
+    @apply text-sm;
+  }
+}
+
+/* Link Styling */
+a {
+  @apply text-amber-primary hover:text-amber-hover transition-colors duration-200;
+}
+
+/* Selection */
+::selection {
+  @apply bg-amber-primary text-bg-main;
+}
+
+::-moz-selection {
+  @apply bg-amber-primary text-bg-main;
+}
